@@ -1,16 +1,13 @@
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
+        int i = 0;
+        int j = 0;
         int n = s.size();
-        int exact = 0;   // longest prefix of s matched with no change
-        int fixed = 0;   // longest prefix of s matched with at most one change
         for (char c : t) {
-            int next = fixed;
-            if (fixed < n && c == s[fixed]) next = fixed + 1;
-            next = max(next, exact + 1);
-            if (exact < n && c == s[exact]) exact++;
-            fixed = next;
+            j = max(j + (j < n && c == s[j]), i + 1);
+            i += (i < n && c == s[i]);
         }
-        return fixed >= n;
+        return j >= n;
     }
 };
