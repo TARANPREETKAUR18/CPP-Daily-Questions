@@ -1,18 +1,17 @@
 class Solution {
 public:
     int longestSubarray(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> left(n, 1), right(n, 1);  // the non-decreasing run that ends at i, that starts at i
-        for (int i = 1; i < n; i++)
-            if (nums[i - 1] <= nums[i])
-                left[i] = left[i - 1] + 1;
-        for (int i = n - 2; i >= 0; i--)
-            if (nums[i] <= nums[i + 1])
-                right[i] = right[i + 1] + 1;
-        int ans = min(ranges::max(left) + 1, n);  // a whole run and one replaced neighbour
-        for (int i = 1; i < n - 1; i++)
-            if (nums[i - 1] <= nums[i + 1])  // nums[i] replaced: two runs glued together
-                ans = max(ans, left[i - 1] + 1 + right[i + 1]);
+        int ans = 1, before = 0, clean = 0, fixed = 0;
+        long long pp = LLONG_MIN, p = LLONG_MIN;  // the two previous elements
+        for (int x : nums) {
+            fixed = clean ? max(
+                p <= x ? fixed + 1 : 0,  // replacement stays where it was
+                pp <= x ? before + 2 : 2  // previous is the replaced one
+            ) : 0;
+            ans = max({ans, clean + 1, fixed});  // clean + 1: x is the replaced one
+            before = exchange(clean, p <= x ? clean + 1 : 1);
+            pp = exchange(p, x);
+        }
         return ans;
     }
 };
