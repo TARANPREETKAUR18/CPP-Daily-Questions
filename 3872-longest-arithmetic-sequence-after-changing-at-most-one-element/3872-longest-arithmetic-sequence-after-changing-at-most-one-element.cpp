@@ -1,23 +1,18 @@
 class Solution {
 public:
     int longestArithmetic(vector<int>& nums) {
-        int n = nums.size(), m = n + 1;
-        vector<double> d(m, NAN);  // sentinels
-        for (int j = 1; j < n; j++)
-            d[j] = nums[j] - nums[j - 1];
-        vector<int> left(m, 1), right(m, 1);
-        for (int j = 1; j < m; j++)
-            if (d[j] == d[j - 1])
-                left[j] = left[j - 1] + 1;
-        for (int j = m - 2; j >= 0; j--)
-            if (d[j] == d[j + 1])
-                right[j] = right[j + 1] + 1;
-        int ans = ranges::max(left) + 1;  // a run and one free difference
-        for (int j = 1; j < m - 2; j++) {
-            double s = d[j] + d[j + 1];  // j replaced: both difs become s / 2
-            int l = 2 * d[j - 1] == s ? left[j - 1] : 0;
-            int r = 2 * d[j + 2] == s ? right[j + 2] : 0;
-            ans = max(ans, l + 2 + r);
+        int n = nums.size(), ans = 0, clean = 0, before = 0, fresh = 0, old = 0;
+        double pp = NAN, p = NAN;  // two previous difs
+        for (int i = 1; i < n; i++) {
+            double d = nums[i] - nums[i - 1];
+            old = max(
+                d == p ? old + 1 : 0,  // replacement stays where it was
+                2 * d == pp + p ? fresh + 1 : 0  // pp and p were averaged, d continues them
+            );
+            fresh = 2 + (2 * pp == p + d ? before : 0);  // p and d are averaged now
+            before = exchange(clean, d == p ? clean + 1 : 1);
+            ans = max({ans, clean + 1, fresh, old});  // clean + 1: a free difference next to a plain run
+            pp = exchange(p, d);
         }
         return min(ans, n - 1) + 1;
     }
