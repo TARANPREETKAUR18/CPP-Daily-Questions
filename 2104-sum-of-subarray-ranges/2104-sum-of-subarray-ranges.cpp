@@ -1,22 +1,28 @@
 class Solution {
 public:
     long long subArrayRanges(vector<int>& nums) {
-        auto maxima = [&] {  // the sum of max over all subarrays
-            long long total = 0;
-            vector<int> stack = {-1};  // indices, their values go down
-            for (int r = 0, n = nums.size(); r <= n; r++) {
-                while (stack.size() > 1 && (r == n || nums[stack.back()] <= nums[r])) {
-                    int i = stack.back();
-                    stack.pop_back();
-                    int l = stack.back();
-                    total += 1LL * nums[i] * (i - l) * (r - i);  // nums[i] is the max between l and r
-                }
-                stack.push_back(r);
+        long long ans = 0, cur = 0;  // cur: the sum of ranges of all subarrays that end here
+        vector<pair<long long, int>> highs, lows;  // (value, how many starts have it as their max / min)
+        for (long long x : nums) {
+            int cnt = 1;
+            while (!highs.empty() && highs.back().first <= x) {
+                auto [v, c] = highs.back();
+                highs.pop_back();
+                cur += (x - v) * c;  // for these starts the max grows from v to x
+                cnt += c;
             }
-            return total;
-        };
-        long long sum = maxima();
-        ranges::transform(nums, nums.begin(), negate());
-        return sum + maxima();
+            highs.emplace_back(x, cnt);
+            cnt = 1;
+            while (!lows.empty() && lows.back().first >= x) {
+                auto [v, c] = lows.back();
+                lows.pop_back();
+                cur += (v - x) * c;  // for these starts the min drops from v to x
+                cnt += c;
+            }
+            lows.emplace_back(x, cnt);
+
+            ans += cur;
+        }
+        return ans;
     }
 };
