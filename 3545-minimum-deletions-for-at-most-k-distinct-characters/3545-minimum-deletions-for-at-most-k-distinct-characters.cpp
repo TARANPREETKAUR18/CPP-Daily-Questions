@@ -1,19 +1,19 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        int n = s.size();
         vector<int> freq(26, 0);
         for (char ch : s) freq[ch - 'a']++;
-        vector<int> bucket(n + 1, 0);   // bucket[f] = how many letters have frequency f
-        int d = 0;
-        for (int x : freq)
-            if (x > 0) { bucket[x]++; d++; }
-        int remove = max(0, d - k), ans = 0;
-        for (int f = 1; f <= n && remove > 0; f++) {
-            int take = min(bucket[f], remove);
-            ans += take * f;
-            remove -= take;
+        vector<int> letters;
+        for (int i = 0; i < 26; i++)
+            if (freq[i] > 0) letters.push_back(freq[i]);
+        int d = letters.size(), total = s.size(), best = total;
+        for (int mask = 0; mask < (1 << d); mask++) {
+            if (__builtin_popcount(mask) > k) continue;
+            int kept = 0;
+            for (int i = 0; i < d; i++)
+                if (mask >> i & 1) kept += letters[i];
+            best = min(best, total - kept);
         }
-        return ans;
+        return best;
     }
 };
