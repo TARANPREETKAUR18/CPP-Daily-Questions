@@ -681,4 +681,8 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 |  |
 | ------- |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/TARANPREETKAUR18/CPP-Daily-Questions/tree/main/3500-minimum-cost-to-divide-array-into-subarrays/) | Hard |
+## Concurrency
+|  |
+| ------- |
+| [1115-print-foobar-alternately](https://github.com/TARANPREETKAUR18/CPP-Daily-Questions/tree/master/1115-print-foobar-alternately) |
 <!---LeetCode Topics End-->
