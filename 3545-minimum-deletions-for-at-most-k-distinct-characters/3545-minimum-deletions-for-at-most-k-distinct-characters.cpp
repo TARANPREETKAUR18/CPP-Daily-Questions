@@ -3,13 +3,14 @@ public:
     int minDeletion(string s, int k) {
         vector<int> freq(26, 0);
         for (char ch : s) freq[ch - 'a']++;
-        vector<int> f;
+        priority_queue<int, vector<int>, greater<int>> pq;
         for (int x : freq)
-            if (x > 0) f.push_back(x);
-        sort(f.begin(), f.end());
-        int remove = max(0, (int)f.size() - k);
+            if (x > 0) pq.push(x);
         int ans = 0;
-        for (int i = 0; i < remove; i++) ans += f[i];
+        while ((int)pq.size() > k) {
+            ans += pq.top();
+            pq.pop();
+        }
         return ans;
     }
 };
