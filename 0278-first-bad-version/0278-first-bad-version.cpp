@@ -4,16 +4,7 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        long long lo = -1, hi = n;
-        while(lo + 1 < hi) {
-            long long mid = lo + ((hi - lo) / 2);
-            if (isBadVersion(mid)) {
-                hi = mid;
-            }
-            else {
-                lo = mid;
-            }
-        }
-        return hi;
+        auto versions = views::iota(1, n);
+        return ranges::lower_bound(versions, true, {}, isBadVersion) - versions.begin() + 1;
     }
 };
